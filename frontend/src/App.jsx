@@ -12,6 +12,8 @@ import EditProfile from './pages/EditProfile';
 import BlogCreation from './pages/BlogCreation';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import BlogData from './pages/BlogData';
+import NotFound from './pages/NotFound';
 
 const App = () => {
   return (
@@ -32,6 +34,8 @@ const App = () => {
          <Route path="/profile/:email" element = {<ViewProfile/>}/>
          <Route path="/edit-profile" element = {<EditProfile/>}/>
          <Route path="/blog-creation" element = {<Protected><BlogCreation/></Protected>}/>
+         <Route path="/blog-data" element = {<Protected><BlogData/></Protected>}/>
+         <Route path="/*" element = {<NotFound/>}/>
        </Routes>
     </Router>
   )

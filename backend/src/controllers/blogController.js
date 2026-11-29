@@ -191,3 +191,18 @@ export async function deleteUserHistory(req, resp) {
     return resp.status(500).send({ message: error.message || error, success: false });
   }
 }
+
+
+export async function blogDataController(req,resp){
+   try{
+      const { videoId } = req.body;
+      const result = await historyModel.findOne({videoId});
+      if(!result){
+        return resp.status(500).send({message:"Blog History Not Found",success:false});
+      }   
+
+      return resp.status(200).send({message:"Blog History Data Found",success:true,result});
+   }catch(error){
+      return resp.status(500).send({message:error,success:false});  
+   }
+}

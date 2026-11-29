@@ -12,15 +12,15 @@ import { toast } from "react-toastify";
 
 const Contact = () => {
   const signInButton = useSelector((state) => state.signInButton.value);
-  const logOutButton = useSelector((state)=>state.logOutButton.value);
-  const[name,setName] = useState("");
-  const[email,setEmail] = useState("");
-  const[emailValidity,setEmailValidity] = useState(true);
-  const[error,setError] = useState("");
-  const[message,setMessage] = useState("");
+  const logOutButton = useSelector((state) => state.logOutButton.value);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [emailValidity, setEmailValidity] = useState(true);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
   const navigate = useNavigate();
   const VITE_BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
- const checkValidation = () => {
+  const checkValidation = () => {
     setEmail(email.toLowerCase());
     if (!email.includes("@")) {
       setEmailValidity(false);
@@ -53,137 +53,150 @@ const Contact = () => {
       }
     }
     return true;
-  }
+  };
 
-  const submitHandler = async(event) => {
-     try{
-        event.preventDefault();
-        if(!localStorage.getItem("email"))
-        return navigate("/signUp");
+  const submitHandler = async (event) => {
+    try {
+      event.preventDefault();
+      if (!localStorage.getItem("email")) return navigate("/signUp");
 
-        if(!checkValidation()) 
+      if (!checkValidation()) return;
+
+      const response = await fetch(`${VITE_BACKEND_URL}/feedback`, {
+        credentials: "include",
+        method: "POST",
+        body: JSON.stringify({ name, email, message }),
+        headers: {
+          "content-type": "application/json",
+        },
+      });
+
+      if (!response.ok) {
+        toast.error("Internal Server Error");
         return;
+      }
 
-        const response = await fetch(`${VITE_BACKEND_URL}/feedback`,{
-           "credentials":"include",
-           "method":"POST",
-           "body":JSON.stringify({name,email,message}),
-           "headers":{
-               "content-type":"application/json"
-           }
-        });
-
-        if(!response.ok){
-           toast.error("Internal Server Error");
-           return;
-        }
-
-        const data = await response.json();
-        if(data.success){
-           toast.success("Feedback Sent ! Thanks for Your Review 🙂");
-           return;
-        }
-        toast.error("Feedback Not Sent");
-     }catch(error){
-         toast.error("Internsl Server Error");
-         console.log(error); 
-     }
-  }
+      const data = await response.json();
+      if (data.success) {
+        toast.success("Feedback Sent ! Thanks for Your Review 🙂");
+        return;
+      }
+      toast.error("Feedback Not Sent");
+    } catch (error) {
+      toast.error("Internsl Server Error");
+      console.log(error);
+    }
+  };
 
   return (
-    <div className="flex">
-      <div className="h-fit w-screen bg-gray-100">
-        <Navbar />
-        <div className="flex justify-center items-center mt-15">
-          <div className="w-screen">
-            <div className="flex justify-center">
-              <button className="p-1 mb-2 rounded-full flex justify-center items-center font-bold bg-red-500 border-2 border-black">
-                GET IN TOUCH
-              </button>
-            </div>
-            <div className="w-screen">
-              <h1 className="text-center text-7xl font-bold">
-                Contact Us & Feedback
-              </h1>
-              <p className="text-center font-semibold">
-                Have questions about custom agent workflows or enterprise Dev.to
-                API keys? Drop us a line.
-              </p>
-              <div className="bg-gray-300 flex justify-center mt-5">
-                <form className="w-2xl rounded-2xl flex justify-center m-10 bg-white shadow-xl/30" onSubmit={submitHandler}>
-                  <div>
-                    <div className="w-150 m-5 mx-0">
-                      <label htmlFor="name" className="font-bold text-gray-700">
-                        Name
-                      </label>
-                      <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        placeholder="Enter Your Name"
-                        className="h-10 w-150 outline-0 rounded-xl bg-gray-200 border-2 border-gray-400 p-2 placeholder:text-gray-500 placeholder:font-semibold"
-                        onChange={(event) => setName(event.target.value)}
-                      />
-                    </div>
+    <div className="min-h-screen w-full overflow-x-hidden bg-gray-100">
+      <Navbar />
 
-                    <div className="w-150 mt-5 mx-0">
-                      <label
-                        htmlFor="email"
-                        className="font-bold text-gray-700"
-                      >
-                        Email Address
-                      </label>
-                      <input
-                        type="text"
-                        id="email"
-                        name="email"
-                        placeholder="Enter Your Email Address"
-                        className={emailValidity?"h-10 w-150 outline-0 rounded-xl bg-gray-200 border-2 border-gray-400 p-2 placeholder:text-gray-500 placeholder:font-semibold":"h-10 w-150 outline-0 rounded-xl bg-gray-200 border-4 border-red-600 p-2 placeholder:text-gray-500 placeholder:font-semibold"}
-                        onChange = {(event)=>{
-                           setEmailValidity(true);
-                           setEmail(event.target.value);
-                           setError("");
-                          }}
-                      />
-                    </div>
-
-                    {error != "" && <div className="font-semibold text-red-600 mb-5">
-                      {error}
-                    </div>}
-
-                    <div className="w-150 m-5 mx-0">
-                      <label
-                        htmlFor="message"
-                        className="font-bold text-gray-700"
-                      >
-                        Message
-                      </label>
-                      <textarea
-                        type="text"
-                        rows="10"
-                        cols="77"
-                        id="message"
-                        name="message"
-                        placeholder="How can you help in our work?"
-                        className="outline-0 rounded-xl bg-gray-200 border-2 border-gray-400 p-2 placeholder:text-gray-500 placeholder:font-semibold"
-                        onChange = {(event) => setMessage(event.target.value)}
-                      />
-                      <button className="bg-red-600 font-bold text-white h-10 w-150 rounded-xl">
-                        Send Message
-                      </button>
-                    </div>
-                  </div>
-                </form>
-              </div>
-            </div>
-            <Testimonials />
-            <Test />
-            <Footer />
+      <main className="w-full pt-10 sm:pt-14">
+        {/* Header Section */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="flex justify-center">
+            <span className="px-4 py-1 mb-3 rounded-full inline-flex justify-center items-center text-xs sm:text-sm font-bold bg-red-500 border-2 border-black">
+              GET IN TOUCH
+            </span>
           </div>
-        </div>
-      </div>
+
+          <h1 className="text-3xl sm:text-5xl lg:text-7xl font-bold leading-tight">
+            Contact Us & Feedback
+          </h1>
+          <p className="text-sm sm:text-base lg:text-lg text-gray-700 font-semibold max-w-2xl mx-auto mt-3 sm:mt-4">
+            Have questions about custom agent workflows or enterprise Dev.to API
+            keys? Drop us a line.
+          </p>
+        </section>
+
+        {/* Contact Form Section */}
+        <section className="w-full bg-gray-300 mt-8 sm:mt-10 py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+          <form
+            className="w-full max-w-2xl mx-auto rounded-2xl bg-white p-6 sm:p-8 lg:p-10 shadow-xl space-y-5"
+            onSubmit={submitHandler}
+          >
+            <div>
+              <label
+                htmlFor="name"
+                className="block font-bold text-sm sm:text-base text-gray-700 mb-1.5"
+              >
+                Name
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter Your Name"
+                className="w-full py-2.5 px-3.5 outline-none rounded-xl bg-gray-200 border-2 border-gray-400 focus:border-black transition text-sm sm:text-base placeholder:text-gray-500 placeholder:font-semibold"
+                onChange={(event) => setName(event.target.value)}
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="email"
+                className="block font-bold text-sm sm:text-base text-gray-700 mb-1.5"
+              >
+                Email Address
+              </label>
+              <input
+                type="text"
+                id="email"
+                name="email"
+                placeholder="Enter Your Email Address"
+                className={
+                  emailValidity
+                    ? "w-full py-2.5 px-3.5 outline-none rounded-xl bg-gray-200 border-2 border-gray-400 focus:border-black transition text-sm sm:text-base placeholder:text-gray-500 placeholder:font-semibold"
+                    : "w-full py-2.5 px-3.5 outline-none rounded-xl bg-gray-200 border-4 border-red-600 transition text-sm sm:text-base placeholder:text-gray-500 placeholder:font-semibold"
+                }
+                onChange={(event) => {
+                  setEmailValidity(true);
+                  setEmail(event.target.value);
+                  setError("");
+                }}
+              />
+            </div>
+
+            {error !== "" && (
+              <div className="font-semibold text-sm sm:text-base text-red-600">
+                {error}
+              </div>
+            )}
+
+            <div>
+              <label
+                htmlFor="message"
+                className="block font-bold text-sm sm:text-base text-gray-700 mb-1.5"
+              >
+                Message
+              </label>
+              <textarea
+                rows={6}
+                id="message"
+                name="message"
+                placeholder="How can you help in our work?"
+                className="w-full py-2.5 px-3.5 outline-none rounded-xl bg-gray-200 border-2 border-gray-400 focus:border-black transition text-sm sm:text-base placeholder:text-gray-500 placeholder:font-semibold resize-y"
+                onChange={(event) => setMessage(event.target.value)}
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full bg-red-600 hover:bg-red-700 transition cursor-pointer font-bold text-white py-3 px-6 rounded-xl text-sm sm:text-base shadow-sm"
+            >
+              Send Message
+            </button>
+          </form>
+        </section>
+
+        <Testimonials />
+        <Test />
+        <Footer />
+      </main>
+
       {signInButton && <Profile />}
-      {logOutButton && <LogOut/>}
+      {logOutButton && <LogOut />}
     </div>
   );
 };
