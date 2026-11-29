@@ -27,7 +27,7 @@ const BlogData = () => {
   const [blog, setBlog] = useState({
     title: "",
     blogDraft: "",
-    readibilityScore: "",
+    readabilityScore: "",
     seoScore: "",
     feedback: "",
     evaluation: "",
@@ -153,7 +153,7 @@ const BlogData = () => {
                   Readability
                 </span>
                 <span className="text-sm sm:text-base font-black text-black">
-                  {blog.readability_score ?? 8}{" "}
+                  {blog.readabilityScore ?? 8}{" "}
                   <span className="text-xs text-gray-500">/ 10</span>
                 </span>
               </div>
@@ -164,7 +164,7 @@ const BlogData = () => {
                   SEO Score
                 </span>
                 <span className="text-sm sm:text-base font-black text-black">
-                  {blog.seo_score ?? 8}{" "}
+                  {blog.seoScore ?? 8}{" "}
                   <span className="text-xs text-gray-500">/ 10</span>
                 </span>
               </div>
