@@ -165,26 +165,41 @@ const Login = () => {
 
   return (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
-      <div className="h-fit bg-gray-100">
+      <div className="min-h-screen w-full overflow-x-hidden bg-gray-100 flex flex-col">
         <Navbar />
-        <div className="flex justify-center items-center">
-          <div className="shadow-xl/30 rounded-2xl">
-            <div className="h-fit w-100 bg-white rounded-2xl rounded-b-none flex justify-center p-5">
-              <div className="mt-10 ml-5">
-                <h1 className="text-center text-xl font-bold mr-5">Login</h1>
-                <h2 className="text-sm text-gray-400 ml-14">
+
+        <main className="flex-1 w-full flex justify-center items-center px-4 py-8 sm:py-12">
+          <div className="w-full max-w-md shadow-xl/30 rounded-2xl overflow-hidden">
+            {/* Main Card */}
+            <div className="w-full bg-white p-6 sm:p-8">
+              <div className="text-center">
+                <h1 className="text-xl sm:text-2xl font-bold text-black">
+                  Login
+                </h1>
+                <h2 className="text-xs sm:text-sm text-gray-500 mt-1">
                   Welcome back! Please Login to continue.
                 </h2>
-                <div className="flex justify-center m-5 mr-10">
-                  <GoogleLogin width="25" onSuccess={googleAuthHandler} />
-                </div>
-                <div className="flex gap-x-2">
-                  <div className="h-0.5 w-40 bg-gray-300"></div>
-                  <h2 className="text-gray-500 relative bottom-3">or</h2>
-                  <div className="h-0.5 w-40 bg-gray-300"></div>
-                </div>
-                <form action="" onSubmit={submitHandler}>
-                  <label htmlFor="emailAddress" className="font-semibold">
+              </div>
+
+              <div className="flex justify-center my-5">
+                <GoogleLogin onSuccess={googleAuthHandler} />
+              </div>
+
+              {/* Divider */}
+              <div className="flex items-center gap-x-3 my-5">
+                <div className="flex-1 h-px bg-gray-300" />
+                <span className="text-xs sm:text-sm text-gray-500 font-medium">
+                  or
+                </span>
+                <div className="flex-1 h-px bg-gray-300" />
+              </div>
+
+              <form onSubmit={submitHandler} className="w-full space-y-4">
+                <div>
+                  <label
+                    htmlFor="emailAddress"
+                    className="block font-semibold text-sm sm:text-base text-gray-800 mb-1.5"
+                  >
                     Email address
                   </label>
                   <input
@@ -198,19 +213,25 @@ const Login = () => {
                     }}
                     className={
                       emailValidity
-                        ? "my-2 mb-4 w-90 border-2 border-gray-500 rounded-lg p-2 placeholder:text-gray-500  placeholder:text-sm placeholder:font-semibold"
-                        : "my-2 mb-0 w-90 border-2 border-red-500 rounded-lg p-2 placeholder:text-gray-500  placeholder:text-sm placeholder:font-semibold"
+                        ? "w-full border-2 border-gray-500 focus:border-black outline-none rounded-lg py-2.5 px-3 text-sm sm:text-base placeholder:text-gray-500 placeholder:text-sm placeholder:font-semibold transition"
+                        : "w-full border-2 border-red-500 outline-none rounded-lg py-2.5 px-3 text-sm sm:text-base placeholder:text-gray-500 placeholder:text-sm placeholder:font-semibold transition"
                     }
                   />
-
                   {!emailValidity && (
-                    <p className="text-red-600 mb-4 font-semibold">{error}</p>
+                    <p className="text-red-600 text-xs sm:text-sm mt-1.5 font-semibold">
+                      {error}
+                    </p>
                   )}
+                </div>
 
-                  <label htmlFor="password" className="font-semibold">
+                <div>
+                  <label
+                    htmlFor="password"
+                    className="block font-semibold text-sm sm:text-base text-gray-800 mb-1.5"
+                  >
                     Password
                   </label>
-                  <div className="flex">
+                  <div className="relative w-full">
                     <input
                       type={passwordType}
                       id="password"
@@ -222,44 +243,67 @@ const Login = () => {
                       }}
                       className={
                         passwordValidity
-                          ? "my-2 mb-4 w-90 border-2 border-gray-500 rounded-lg p-2 placeholder:text-gray-500  placeholder:text-sm placeholder:font-semibold"
-                          : "my-2 mb-0 w-90 border-2 border-red-500 rounded-lg p-2 placeholder:text-gray-500  placeholder:text-sm placeholder:font-semibold"
+                          ? "w-full border-2 border-gray-500 focus:border-black outline-none rounded-lg py-2.5 pl-3 pr-10 text-sm sm:text-base placeholder:text-gray-500 placeholder:text-sm placeholder:font-semibold transition"
+                          : "w-full border-2 border-red-500 outline-none rounded-lg py-2.5 pl-3 pr-10 text-sm sm:text-base placeholder:text-gray-500 placeholder:text-sm placeholder:font-semibold transition"
                       }
                     />
-                    <Eye
+                    <button
+                      type="button"
+                      aria-label="Toggle password visibility"
                       onClick={() =>
-                        passwordType == "password"
-                          ? setPasswordType("text")
-                          : setPasswordType("password")
+                        setPasswordType(
+                          passwordType === "password" ? "text" : "password",
+                        )
                       }
-                      className="relative right-8 top-5"
-                      color="gray"
-                    />
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-black cursor-pointer"
+                    >
+                      <Eye size={18} />
+                    </button>
                   </div>
-
                   {!passwordValidity && (
-                    <p className="text-red-600 font-semibold mb-4">{error}</p>
+                    <p className="text-red-600 text-xs sm:text-sm mt-1.5 font-semibold">
+                      {error}
+                    </p>
                   )}
+                </div>
 
-                  <button className="my-2 mb-2 w-90 bg-black text-white font-semibold rounded-lg p-2">
+                <div className="pt-2 space-y-2.5">
+                  <button
+                    type="submit"
+                    className="w-full bg-black hover:bg-gray-800 transition cursor-pointer text-white font-semibold rounded-lg py-2.5 px-4 text-sm sm:text-base"
+                  >
                     Continue
                   </button>
-                  <button type="button" onClick={() => { localStorage.setItem("email", "explorer@agentic.ai"); localStorage.setItem("name", "AI Explorer"); navigate("/blog-creation"); }} className="my-1 mb-4 w-90 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg p-2 transition cursor-pointer">🚀 Quick Demo Access (Instant Try)</button>
-                </form>
-              </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      localStorage.setItem("email", "explorer@agentic.ai");
+                      localStorage.setItem("name", "AI Explorer");
+                      navigate("/blog-creation");
+                    }}
+                    className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg py-2.5 px-4 text-sm sm:text-base transition cursor-pointer"
+                  >
+                    🚀 Quick Demo Access (Instant Try)
+                  </button>
+                </div>
+              </form>
             </div>
-            <div className="w-100 h-10 rounded-2xl rounded-t-none flex justify-center items-center bg-gray-200 gap-x-1">
-              <p>Don't have an account?</p>
+
+            {/* Footer Banner */}
+            <div className="w-full py-3.5 px-4 flex justify-center items-center bg-gray-200 gap-x-1.5 text-sm">
+              <p className="text-gray-700">Don't have an account?</p>
               <Link to="/signup">
-                <p className="font-bold">SignUp</p>
+                <span className="font-bold text-black hover:underline">
+                  SignUp
+                </span>
               </Link>
             </div>
           </div>
-        </div>
+        </main>
       </div>
     </GoogleOAuthProvider>
   );
 };
 
 export default Login;
-

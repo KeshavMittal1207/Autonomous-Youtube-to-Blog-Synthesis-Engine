@@ -111,7 +111,7 @@ const ViewProfile = () => {
                 const videoId = item.videoId || "N/A";
                 const draft = item.blogDraft || "";
                 const id = item._id || index;
-
+      
                 return (
                   <div
                     key={id}
@@ -166,7 +166,7 @@ const ViewProfile = () => {
                         </a>
                       ) : (
                         <Link
-                          to="/blog-creation"
+                          to="/blog-data"
                           state={{ initialVideoUrl: videoId }}
                           className="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2 rounded-lg flex items-center gap-1 transition"
                         >

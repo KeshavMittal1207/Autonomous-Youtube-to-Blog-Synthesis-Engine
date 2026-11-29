@@ -19,24 +19,34 @@ const Features = () => {
       title: "High-Performance Low-Latency Stack",
       description:
         "Powered by Groq LLaMA 3.1-8b-instant, delivering lightning-fast generation cycles in under 3 seconds per iteration.",
-    }
+    },
   ];
   return (
-    <div className="flex justify-center py-5 w-full h-fit bg-black">
-      <div>
-        <h1 className="text-center text-white text-4xl font-bold pb-10">
+    <section className="w-full bg-black py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <h1 className="text-center text-white text-2xl sm:text-3xl lg:text-4xl font-bold pb-8 sm:pb-10">
           Key Features & Architectural Highlights
         </h1>
-        <div className="flex gap-x-4">
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {featureArray.map((data) => (
-            <div key={data.id} className="w-100 bg-red-600 rounded-xl p-2">
-              <h1 className="font-bold text-2xl text-white mb-5">{data.title}</h1>
-              <p className="font-semibold text-sm text-white">{data.description}</p>
+            <div
+              key={data.id}
+              className="w-full bg-red-600 rounded-xl p-5 sm:p-6 flex flex-col justify-between"
+            >
+              <div>
+                <h2 className="font-bold text-xl sm:text-2xl text-white mb-3 sm:mb-4">
+                  {data.title}
+                </h2>
+                <p className="font-semibold text-sm sm:text-base text-white/95 leading-relaxed">
+                  {data.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -51,44 +51,113 @@ const Testimonials = () => {
   ];
   const [count, setCount] = useState(3);
   return (
-    <div className="pb-7">
-      <h1 className="text-center font-bold text-5xl text-black p-7 pb-0">
-        Testimonials
-      </h1>
-      <div className="flex gap-3 flex-wrap m-4 mt-7 items-center justify-center">
-        <ChevronLeft
-          className="ml-2"
-          onClick={() => {
-            count > 3 && setCount(count - 1);
-          }}
-        />
-        {testimonialsArray.map(
-          (data) =>
-            data.count < count &&
-            data.count >= count - 3 && (
-              <div
-                key={data.id}
-                className="w-100 bg-black rounded-lg text-white p-4"
-              >
-                <p className="h-40 font-semibold text-lg">{data.feedback}</p>
-                <div className="h-1 bg-white my-5"></div>
-                <div className="flex gap-x-2 items-center">
-                  <img src={data.image} className="rounded-full h-12 w-12" />
-                  <div>
-                    <h1 className="font-bold">{data.name}</h1>
-                    <p className="text-sm">{data.work}</p>
+    <section className="w-full py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <h1 className="text-center font-bold text-3xl sm:text-4xl lg:text-5xl text-black pb-8 sm:pb-10">
+          Testimonials
+        </h1>
+
+        <div className="flex items-center justify-center gap-3 lg:gap-5">
+          {/* Desktop Previous Button */}
+          <button
+            type="button"
+            aria-label="Previous testimonials"
+            disabled={count <= 3}
+            onClick={() => count > 3 && setCount(count - 1)}
+            className={`hidden lg:flex p-2 rounded-full border border-gray-300 transition shrink-0 ${
+              count > 3
+                ? "text-black hover:bg-gray-100 cursor-pointer"
+                : "text-gray-300 cursor-not-allowed"
+            }`}
+          >
+            <ChevronLeft size={24} />
+          </button>
+
+          {/* Cards Grid */}
+          <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {testimonialsArray.map(
+              (data) =>
+                data.count < count &&
+                data.count >= count - 3 && (
+                  <div
+                    key={data.id}
+                    className="w-full bg-black rounded-xl text-white p-5 sm:p-6 flex flex-col justify-between shadow-md"
+                  >
+                    <p className="font-semibold text-base sm:text-lg leading-relaxed min-h-[7rem]">
+                      {data.feedback}
+                    </p>
+
+                    <div>
+                      <div className="h-px bg-white/30 my-4 sm:my-5" />
+                      <div className="flex gap-x-3 items-center">
+                        <img
+                          src={data.image}
+                          alt={data.name}
+                          className="rounded-full h-11 w-11 sm:h-12 sm:w-12 object-cover shrink-0"
+                        />
+                        <div className="min-w-0">
+                          <h2 className="font-bold text-sm sm:text-base truncate">
+                            {data.name}
+                          </h2>
+                          <p className="text-xs sm:text-sm text-gray-300 truncate">
+                            {data.work}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            ),
-        )}
-        <ChevronRight
-          onClick={() => {
-            count < 5 && setCount(count + 1);
-          }}
-        />
+                ),
+            )}
+          </div>
+
+          {/* Desktop Next Button */}
+          <button
+            type="button"
+            aria-label="Next testimonials"
+            disabled={count >= 5}
+            onClick={() => count < 5 && setCount(count + 1)}
+            className={`hidden lg:flex p-2 rounded-full border border-gray-300 transition shrink-0 ${
+              count < 5
+                ? "text-black hover:bg-gray-100 cursor-pointer"
+                : "text-gray-300 cursor-not-allowed"
+            }`}
+          >
+            <ChevronRight size={24} />
+          </button>
+        </div>
+
+        {/* Mobile & Tablet Navigation Buttons */}
+        <div className="flex lg:hidden justify-center items-center gap-4 mt-6">
+          <button
+            type="button"
+            aria-label="Previous testimonials"
+            disabled={count <= 3}
+            onClick={() => count > 3 && setCount(count - 1)}
+            className={`p-2.5 rounded-full border border-gray-300 transition ${
+              count > 3
+                ? "text-black hover:bg-gray-100 cursor-pointer"
+                : "text-gray-300 cursor-not-allowed"
+            }`}
+          >
+            <ChevronLeft size={22} />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Next testimonials"
+            disabled={count >= 5}
+            onClick={() => count < 5 && setCount(count + 1)}
+            className={`p-2.5 rounded-full border border-gray-300 transition ${
+              count < 5
+                ? "text-black hover:bg-gray-100 cursor-pointer"
+                : "text-gray-300 cursor-not-allowed"
+            }`}
+          >
+            <ChevronRight size={22} />
+          </button>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

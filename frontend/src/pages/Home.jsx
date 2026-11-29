@@ -13,9 +13,9 @@ import { toast } from "react-toastify";
 
 const Home = () => {
   const signInButton = useSelector((state) => state.signInButton.value);
-  const profileData = useSelector((state)=>state.profileData.value);
+  const profileData = useSelector((state) => state.profileData.value);
   const VITE_BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
-  const logOutButton = useSelector((state)=>state.logOutButton.value);
+  const logOutButton = useSelector((state) => state.logOutButton.value);
   const dispatch = useDispatch();
   const profileHandler = async () => {
     const email = localStorage.getItem("email");
@@ -49,23 +49,25 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="flex">
-      <div className="h-fit w-screen bg-gray-100 flex flex-col">
+    <div className="min-h-screen w-full bg-gray-100">
+      <div className="min-h-screen w-full overflow-x-hidden flex flex-col">
         <Navbar />
-        <div>
-          <div className="p-12">
+
+        <main className="w-full flex-1">
+          <div className="max-w-7xl mx-auto pt-6 sm:pt-10 lg:pt-12">
             <Hero />
           </div>
-          <div>
-            <Features />
-            <Testimonials />
-            <Test />
-            <Footer />
-          </div>
-        </div>
+
+          <Features />
+          <Testimonials />
+          <Test />
+        </main>
+
+        <Footer />
       </div>
+
       {signInButton && <Profile />}
-      {logOutButton && <LogOut/>}
+      {logOutButton && <LogOut />}
     </div>
   );
 };

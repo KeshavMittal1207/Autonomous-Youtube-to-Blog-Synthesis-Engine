@@ -279,446 +279,357 @@ const BlogCreation = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col text-gray-900">
-      <Navbar />
+   <div className="min-h-screen w-full overflow-x-hidden bg-gray-100 flex flex-col text-gray-900">
+  <Navbar />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
-        {/* Header Breadcrumb */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-2 text-sm text-gray-600">
-            <Link to="/" className="hover:text-red-600 font-medium">Home</Link>
-            <ChevronRight size={16} />
-            <span className="font-semibold text-black">Autonomous Blog Synthesis Engine</span>
-          </div>
-          <span className="text-xs bg-red-100 text-red-700 font-semibold px-3 py-1 rounded-full border border-red-200">
-            LangGraph Multi-Agent Loops
-          </span>
+  <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+    {/* Header Breadcrumb */}
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-6">
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-gray-600">
+        <Link to="/" className="hover:text-red-600 font-medium">
+          Home
+        </Link>
+        <ChevronRight size={15} className="shrink-0" />
+        <span className="font-semibold text-black">
+          Autonomous Blog Synthesis Engine
+        </span>
+      </div>
+      <span className="text-xs bg-red-100 text-red-700 font-semibold px-3 py-1 rounded-full border border-red-200 self-start sm:self-auto shrink-0">
+        LangGraph Multi-Agent Loops
+      </span>
+    </div>
+
+    {/* Input & Control Card */}
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-6 mb-6 sm:mb-8">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+        <div className="min-w-0">
+          <h2 className="text-lg sm:text-2xl font-bold text-black flex items-start sm:items-center gap-2 leading-snug">
+            <Sparkles className="text-red-600 shrink-0 mt-0.5 sm:mt-0" size={22} />
+            <span>YouTube Video to Publication-Ready Article</span>
+          </h2>
+          <p className="text-gray-600 text-xs sm:text-sm mt-1 leading-relaxed">
+            Fetches transcripts, generates structured markdown, grades SEO &
+            readability, and supports live human refinement.
+          </p>
         </div>
+        <button
+          type="button"
+          onClick={() => setShowSettings(!showSettings)}
+          className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-xl transition cursor-pointer self-start md:self-auto shrink-0"
+        >
+          <Sliders size={16} />
+          <span>{showSettings ? "Hide Settings" : "Agent Settings"}</span>
+        </button>
+      </div>
 
-        {/* Input & Control Card */}
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-            <div>
-              <h2 className="text-2xl font-bold text-black flex items-center gap-2">
-                <Sparkles className="text-red-600" size={24} />
-                YouTube Video to Publication-Ready Article
-              </h2>
-              <p className="text-gray-600 text-sm mt-1">
-                Fetches transcripts, generates structured markdown, grades SEO & readability, and supports live human refinement.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowSettings(!showSettings)}
-              className="flex items-center gap-2 text-sm font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-xl transition cursor-pointer self-start md:self-auto"
-            >
-              <Sliders size={16} />
-              {showSettings ? "Hide Settings" : "Agent Settings"}
-            </button>
-          </div>
-
-          {/* Expandable Settings */}
-          {showSettings && (
-            <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
-                  Session Thread ID (State Persistence)
-                </label>
-                <input
-                  type="text"
-                  value={threadId}
-                  onChange={(e) => setThreadId(e.target.value)}
-                  className="w-full bg-white border border-gray-300 rounded-lg p-2 text-sm outline-none focus:ring-2 focus:ring-red-500"
-                  placeholder="e.g. thread-1"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
-                  Max Optimization Iterations: {maxIterations}
-                </label>
-                <input
-                  type="range"
-                  min="1"
-                  max="5"
-                  value={maxIterations}
-                  onChange={(e) => setMaxIterations(Number(e.target.value))}
-                  className="w-full accent-red-600 cursor-pointer mt-2"
-                />
-                <span className="text-xs text-gray-500 flex justify-between">
-                  <span>1 (Fast)</span>
-                  <span>3 (Balanced)</span>
-                  <span>5 (Deep Refine)</span>
-                </span>
-              </div>
-            </div>
-          )}
-
-          {/* URL Input Form */}
-          <form onSubmit={handleGenerate} className="flex flex-col sm:flex-row gap-3">
+      {/* Expandable Settings */}
+      {showSettings && (
+        <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+              Session Thread ID (State Persistence)
+            </label>
             <input
               type="text"
-              value={videoInput}
-              onChange={(e) => setVideoInput(e.target.value)}
-              placeholder="Paste YouTube Video URL or ID (e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ)"
-              className="flex-1 bg-gray-50 border border-gray-300 rounded-xl p-4 text-base outline-none focus:bg-white focus:ring-2 focus:ring-red-600 transition"
-              disabled={isLoading}
+              value={threadId}
+              onChange={(e) => setThreadId(e.target.value)}
+              className="w-full bg-white border border-gray-300 rounded-lg p-2.5 text-sm outline-none focus:ring-2 focus:ring-red-500"
+              placeholder="e.g. thread-1"
             />
-            <button
-              type="submit"
-              disabled={isLoading || !videoInput.trim()}
-              className="bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white font-bold py-4 px-8 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer shadow-md text-base"
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+              Max Optimization Iterations: {maxIterations}
+            </label>
+            <input
+              type="range"
+              min="1"
+              max="5"
+              value={maxIterations}
+              onChange={(e) => setMaxIterations(Number(e.target.value))}
+              className="w-full accent-red-600 cursor-pointer mt-2"
+            />
+            <span className="text-xs text-gray-500 flex justify-between mt-1">
+              <span>1 (Fast)</span>
+              <span>3 (Balanced)</span>
+              <span>5 (Deep Refine)</span>
+            </span>
+          </div>
+        </div>
+      )}
+
+      {/* URL Input Form */}
+      <form
+        onSubmit={handleGenerate}
+        className="flex flex-col sm:flex-row gap-3"
+      >
+        <input
+          type="text"
+          value={videoInput}
+          onChange={(e) => setVideoInput(e.target.value)}
+          placeholder="Paste YouTube Video URL or ID (e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ)"
+          className="w-full flex-1 bg-gray-50 border border-gray-300 rounded-xl p-3.5 sm:p-4 text-sm sm:text-base outline-none focus:bg-white focus:ring-2 focus:ring-red-600 transition"
+          disabled={isLoading}
+        />
+        <button
+          type="submit"
+          disabled={isLoading || !videoInput.trim()}
+          className="w-full sm:w-auto bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white font-bold py-3.5 sm:py-4 px-6 sm:px-8 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer shadow-md text-sm sm:text-base whitespace-nowrap shrink-0"
+        >
+          {isLoading ? (
+            <>
+              <RefreshCw className="animate-spin" size={18} />
+              <span>Synthesizing...</span>
+            </>
+          ) : (
+            <>
+              <Send size={18} />
+              <span>Synthesize Blog</span>
+            </>
+          )}
+        </button>
+      </form>
+    </div>
+
+    {/* Loading Progress State */}
+    {isLoading && (
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8 mb-6 sm:mb-8 text-center">
+        <div className="flex justify-center mb-4">
+          <div className="relative">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 border-4 border-red-200 border-t-red-600 rounded-full animate-spin" />
+            <Sparkles
+              className="absolute inset-0 m-auto text-red-600"
+              size={22}
+            />
+          </div>
+        </div>
+        <h3 className="text-lg sm:text-xl font-bold text-black mb-2">
+          LangGraph Multi-Agent Pipeline Active
+        </h3>
+        <p className="text-gray-600 text-xs sm:text-sm max-w-md mx-auto">
+          {loadingStep}
+        </p>
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-3 sm:gap-6 mt-6 text-xs text-gray-500 font-semibold text-left sm:text-center">
+          <span className="flex items-center gap-1.5">
+            <CheckCircle2 size={14} className="text-green-600 shrink-0" />
+            <span>Transcript Fetcher</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <CheckCircle2 size={14} className="text-green-600 shrink-0" />
+            <span>Writer Agent</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <CheckCircle2 size={14} className="text-green-600 shrink-0" />
+            <span>Quality Evaluator</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <CheckCircle2 size={14} className="text-green-600 shrink-0" />
+            <span>Self-Reflection Loop</span>
+          </span>
+        </div>
+      </div>
+    )}
+
+    {/* Generated Workspace */}
+    {blogState && (
+      <div className="space-y-5 sm:space-y-6">
+        {/* Published Success Banner */}
+        {blogState.published && blogState.published_url && (
+          <div className="bg-gradient-to-r from-green-50 to-emerald-100 border border-green-300 rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="flex items-start sm:items-center gap-3">
+              <div className="bg-green-600 text-white p-2.5 sm:p-3 rounded-full shrink-0">
+                <CheckCircle2 size={24} />
+              </div>
+              <div>
+                <h3 className="text-base sm:text-lg font-bold text-green-950">
+                  🎉 Successfully Published to Dev.to!
+                </h3>
+                <p className="text-xs sm:text-sm text-green-800 mt-0.5">
+                  Your article is live on Dev.to and ready for public reading.
+                </p>
+              </div>
+            </div>
+            <a
+              href={blogState.published_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full md:w-auto justify-center bg-black hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-xl flex items-center gap-2 text-xs sm:text-sm shadow transition shrink-0"
             >
-              {isLoading ? (
-                <>
-                  <RefreshCw className="animate-spin" size={20} />
-                  <span>Synthesizing...</span>
-                </>
-              ) : (
-                <>
-                  <Send size={20} />
-                  <span>Synthesize Blog</span>
-                </>
-              )}
-            </button>
-          </form>
+              <span>View Published Post</span>
+              <ExternalLink size={16} />
+            </a>
+          </div>
+        )}
+
+        {/* Quality Metrics Header */}
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-6">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-gray-200">
+            <div className="min-w-0">
+              <span className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                Generated Article Title
+              </span>
+              <h1 className="text-xl sm:text-2xl font-black text-black mt-1 break-words">
+                {blogState.title || "Untitled Article"}
+              </h1>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
+              {/* Verdict Badge */}
+              <span
+                className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 ${
+                  blogState.evaluation === "approved"
+                    ? "bg-green-100 text-green-800 border border-green-300"
+                    : "bg-amber-100 text-amber-800 border border-amber-300"
+                }`}
+              >
+                {blogState.evaluation === "approved" ? (
+                  <CheckCircle2 size={15} className="text-green-600 shrink-0" />
+                ) : (
+                  <AlertCircle size={15} className="text-amber-600 shrink-0" />
+                )}
+                <span>Verdict: {blogState.evaluation || "APPROVED"}</span>
+              </span>
+
+              {/* Readability Score */}
+              <div className="flex-1 sm:flex-none min-w-[6.5rem] bg-gray-50 border border-gray-200 rounded-xl px-3.5 sm:px-4 py-2 text-center">
+                <span className="text-[10px] uppercase font-bold text-gray-500 block">
+                  Readability
+                </span>
+                <span className="text-sm sm:text-base font-black text-black">
+                  {blogState.readability_score ?? 8}{" "}
+                  <span className="text-xs text-gray-500">/ 10</span>
+                </span>
+              </div>
+
+              {/* SEO Score */}
+              <div className="flex-1 sm:flex-none min-w-[6.5rem] bg-gray-50 border border-gray-200 rounded-xl px-3.5 sm:px-4 py-2 text-center">
+                <span className="text-[10px] uppercase font-bold text-gray-500 block">
+                  SEO Score
+                </span>
+                <span className="text-sm sm:text-base font-black text-black">
+                  {blogState.seo_score ?? 8}{" "}
+                  <span className="text-xs text-gray-500">/ 10</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Feedback Note */}
+          {blogState.feedback && (
+            <div className="mt-4 bg-gray-50 rounded-xl p-3 border border-gray-200 text-xs text-gray-700 flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-2">
+              <span className="font-bold text-black shrink-0">
+                Evaluator Critique:
+              </span>
+              <span className="leading-relaxed">{blogState.feedback}</span>
+            </div>
+          )}
         </div>
 
-        {/* Loading Progress State */}
-        {isLoading && (
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 mb-8 text-center">
-            <div className="flex justify-center mb-4">
-              <div className="relative">
-                <div className="w-16 h-16 border-4 border-red-200 border-t-red-600 rounded-full animate-spin"></div>
-                <Sparkles className="absolute inset-0 m-auto text-red-600" size={24} />
-              </div>
-            </div>
-            <h3 className="text-xl font-bold text-black mb-2">LangGraph Multi-Agent Pipeline Active</h3>
-            <p className="text-gray-600 text-sm max-w-md mx-auto">{loadingStep}</p>
-            <div className="flex justify-center gap-6 mt-6 text-xs text-gray-500 font-semibold">
-              <span className="flex items-center gap-1">
-                <CheckCircle2 size={14} className="text-green-600" /> Transcript Fetcher
-              </span>
-              <span className="flex items-center gap-1">
-                <CheckCircle2 size={14} className="text-green-600" /> Writer Agent
-              </span>
-              <span className="flex items-center gap-1">
-                <CheckCircle2 size={14} className="text-green-600" /> Quality Evaluator
-              </span>
-              <span className="flex items-center gap-1">
-                <CheckCircle2 size={14} className="text-green-600" /> Self-Reflection Loop
-              </span>
-            </div>
-          </div>
-        )}
+        {/* Human-in-the-Loop Actions Bar */}
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <span className="w-full sm:w-auto text-xs font-bold uppercase text-gray-500 mr-1 flex items-center gap-1">
+              <Clock size={14} /> Human Action:
+            </span>
 
-        {/* Generated Workspace */}
-        {blogState && (
-          <div className="space-y-6">
-            {/* Published Success Banner */}
-            {blogState.published && blogState.published_url && (
-              <div className="bg-gradient-to-r from-green-50 to-emerald-100 border border-green-300 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="bg-green-600 text-white p-3 rounded-full">
-                    <CheckCircle2 size={28} />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-green-950">
-                      🎉 Successfully Published to Dev.to!
-                    </h3>
-                    <p className="text-sm text-green-800">
-                      Your article is live on Dev.to and ready for public reading.
-                    </p>
-                  </div>
-                </div>
-                <a
-                  href={blogState.published_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-black hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-xl flex items-center gap-2 text-sm shadow transition"
-                >
-                  <span>View Published Post</span>
-                  <ExternalLink size={16} />
-                </a>
-              </div>
-            )}
-
-            {/* Quality Metrics Header */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-gray-200">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-gray-500">
-                    Generated Article Title
-                  </span>
-                  <h1 className="text-2xl font-black text-black mt-1">
-                    {blogState.title || "Untitled Article"}
-                  </h1>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  {/* Verdict Badge */}
-                  <span
-                    className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 ${
-                      blogState.evaluation === "approved"
-                        ? "bg-green-100 text-green-800 border border-green-300"
-                        : "bg-amber-100 text-amber-800 border border-amber-300"
-                    }`}
-                  >
-                    {blogState.evaluation === "approved" ? (
-                      <CheckCircle2 size={16} className="text-green-600" />
-                    ) : (
-                      <AlertCircle size={16} className="text-amber-600" />
-                    )}
-                    Verdict: {blogState.evaluation || "APPROVED"}
-                  </span>
-
-                  {/* Readability Score */}
-                  <div className="bg-gray-50 border border-gray-200 rounded-xl px-4 py-2 text-center">
-                    <span className="text-[10px] uppercase font-bold text-gray-500 block">Readability</span>
-                    <span className="text-base font-black text-black">
-                      {blogState.readability_score ?? 8} <span className="text-xs text-gray-500">/ 10</span>
-                    </span>
-                  </div>
-
-                  {/* SEO Score */}
-                  <div className="bg-gray-50 border border-gray-200 rounded-xl px-4 py-2 text-center">
-                    <span className="text-[10px] uppercase font-bold text-gray-500 block">SEO Score</span>
-                    <span className="text-base font-black text-black">
-                      {blogState.seo_score ?? 8} <span className="text-xs text-gray-500">/ 10</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Feedback Note */}
-              {blogState.feedback && (
-                <div className="mt-4 bg-gray-50 rounded-xl p-3 border border-gray-200 text-xs text-gray-700 flex items-start gap-2">
-                  <span className="font-bold text-black whitespace-nowrap">Evaluator Critique:</span>
-                  <span>{blogState.feedback}</span>
-                </div>
+            {/* Publish Button */}
+            <button
+              type="button"
+              onClick={() => handleResumeAction("publish")}
+              disabled={isPublishing || blogState.published}
+              className="flex-1 sm:flex-none justify-center bg-black hover:bg-gray-800 disabled:bg-gray-300 text-white text-xs sm:text-sm font-bold py-2.5 px-4 sm:px-5 rounded-xl flex items-center gap-2 cursor-pointer transition shadow-sm"
+            >
+              {isPublishing ? (
+                <RefreshCw className="animate-spin" size={16} />
+              ) : (
+                <Share2 size={16} />
               )}
-            </div>
+              <span>
+                {blogState.published ? "Published" : "🚀 Publish to Dev.to"}
+              </span>
+            </button>
 
-            {/* Human-in-the-Loop Actions Bar */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="text-xs font-bold uppercase text-gray-500 mr-2 flex items-center gap-1">
-                  <Clock size={14} /> Human Action:
-                </span>
+            {/* Revise Toggle Button */}
+            <button
+              type="button"
+              onClick={() => setShowRevisionBox(!showRevisionBox)}
+              className="flex-1 sm:flex-none justify-center bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold py-2.5 px-4 sm:px-5 rounded-xl flex items-center gap-2 cursor-pointer transition shadow-sm"
+            >
+              <RefreshCw size={16} />
+              <span>✏️ Revise Draft</span>
+            </button>
 
-                {/* Publish Button */}
-                <button
-                  type="button"
-                  onClick={() => handleResumeAction("publish")}
-                  disabled={isPublishing || blogState.published}
-                  className="bg-black hover:bg-gray-800 disabled:bg-gray-300 text-white text-sm font-bold py-2.5 px-5 rounded-xl flex items-center gap-2 cursor-pointer transition shadow-sm"
-                >
-                  {isPublishing ? (
-                    <RefreshCw className="animate-spin" size={16} />
-                  ) : (
-                    <Share2 size={16} />
-                  )}
-                  <span>{blogState.published ? "Published" : "🚀 Publish to Dev.to"}</span>
-                </button>
-
-                {/* Revise Toggle Button */}
-                <button
-                  type="button"
-                  onClick={() => setShowRevisionBox(!showRevisionBox)}
-                  className="bg-red-600 hover:bg-red-700 text-white text-sm font-bold py-2.5 px-5 rounded-xl flex items-center gap-2 cursor-pointer transition shadow-sm"
-                >
-                  <RefreshCw size={16} />
-                  <span>✏️ Revise Draft</span>
-                </button>
-
-                {/* Stop Button */}
-                <button
-                  type="button"
-                  onClick={() => handleResumeAction("stop")}
-                  className="bg-gray-200 hover:bg-gray-300 text-gray-800 text-sm font-bold py-2.5 px-4 rounded-xl flex items-center gap-2 cursor-pointer transition"
-                >
-                  <StopCircle size={16} />
-                  <span>Stop</span>
-                </button>
-              </div>
-
-              {/* Utility actions */}
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold py-2 px-3 rounded-lg flex items-center gap-1.5 transition cursor-pointer"
-                  title="Copy Markdown"
-                >
-                  {copied ? <Check size={14} className="text-green-600" /> : <Copy size={14} />}
-                  <span>{copied ? "Copied" : "Copy"}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleDownload}
-                  className="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold py-2 px-3 rounded-lg flex items-center gap-1.5 transition cursor-pointer"
-                  title="Download .md"
-                >
-                  <Download size={14} />
-                  <span>Download</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleSaveToHistory}
-                  disabled={savedToHistory}
-                  className="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold py-2 px-3 rounded-lg flex items-center gap-1.5 transition cursor-pointer"
-                  title="Save to User Search History"
-                >
-                  <BookmarkCheck size={14} className={savedToHistory ? "text-green-600" : ""} />
-                  <span>{savedToHistory ? "Saved" : "Save History"}</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Revision Instruction Form */}
-            {showRevisionBox && (
-              <div className="bg-red-50 border border-red-200 rounded-2xl p-6 shadow-sm">
-                <h3 className="text-base font-bold text-red-950 mb-2 flex items-center gap-2">
-                  <Sparkles size={18} className="text-red-600" />
-                  Human-in-the-Loop Revision Instructions
-                </h3>
-                <p className="text-xs text-red-800 mb-3">
-                  Guide the reviser agent with explicit changes (e.g. "Add concrete code snippets", "Explain the trade-offs in bullet points", "Make the introduction punchier").
-                </p>
-                <textarea
-                  rows={3}
-                  value={revisionInstructions}
-                  onChange={(e) => setRevisionInstructions(e.target.value)}
-                  placeholder="Enter revision instructions for the agent..."
-                  className="w-full bg-white border border-red-300 rounded-xl p-3 text-sm outline-none focus:ring-2 focus:ring-red-600 transition"
-                />
-                <div className="flex justify-end gap-3 mt-3">
-                  <button
-                    type="button"
-                    onClick={() => setShowRevisionBox(false)}
-                    className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold px-4 py-2 rounded-xl text-xs transition cursor-pointer"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="button"
-                    disabled={isRevising || !revisionInstructions.trim()}
-                    onClick={() => handleResumeAction("revise", revisionInstructions.trim())}
-                    className="bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white font-bold px-6 py-2 rounded-xl text-xs flex items-center gap-2 transition cursor-pointer shadow"
-                  >
-                    {isRevising ? <RefreshCw className="animate-spin" size={14} /> : <Send size={14} />}
-                    <span>Apply Revision</span>
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Workspace Tabs: Preview vs Raw Markdown vs Agent Execution Logs */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-              <div className="flex border-b border-gray-200 bg-gray-50 px-6">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("preview")}
-                  className={`py-4 px-6 font-bold text-sm flex items-center gap-2 border-b-2 transition cursor-pointer ${
-                    activeTab === "preview"
-                      ? "border-red-600 text-red-600 bg-white"
-                      : "border-transparent text-gray-600 hover:text-black"
-                  }`}
-                >
-                  <FileText size={18} />
-                  <span>Formatted Article Preview</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("markdown")}
-                  className={`py-4 px-6 font-bold text-sm flex items-center gap-2 border-b-2 transition cursor-pointer ${
-                    activeTab === "markdown"
-                      ? "border-red-600 text-red-600 bg-white"
-                      : "border-transparent text-gray-600 hover:text-black"
-                  }`}
-                >
-                  <Copy size={18} />
-                  <span>Raw Markdown Source</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("logs")}
-                  className={`py-4 px-6 font-bold text-sm flex items-center gap-2 border-b-2 transition cursor-pointer ${
-                    activeTab === "logs"
-                      ? "border-red-600 text-red-600 bg-white"
-                      : "border-transparent text-gray-600 hover:text-black"
-                  }`}
-                >
-                  <Terminal size={18} />
-                  <span>Agent Logs ({blogState.logs?.length || 0})</span>
-                </button>
-              </div>
-
-              <div className="p-6 md:p-8">
-                {/* Formatted Preview */}
-                {activeTab === "preview" && (
-                  <article className="prose prose-red max-w-none prose-headings:font-bold prose-h1:text-3xl prose-h2:text-2xl prose-h3:text-xl prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-xl">
-                    <ReactMarkdown>{blogState.blog_draft || ""}</ReactMarkdown>
-                  </article>
-                )}
-
-                {/* Raw Markdown Source */}
-                {activeTab === "markdown" && (
-                  <div>
-                    <div className="flex justify-between items-center mb-2">
-                      <span className="text-xs text-gray-500 font-semibold">
-                        Markdown text area (editable for quick adjustments):
-                      </span>
-                      <button
-                        type="button"
-                        onClick={handleCopy}
-                        className="text-xs text-red-600 hover:underline font-bold"
-                      >
-                        {copied ? "Copied!" : "Copy all text"}
-                      </button>
-                    </div>
-                    <textarea
-                      rows={20}
-                      value={blogState.blog_draft || ""}
-                      onChange={(e) =>
-                        setBlogState((prev) => ({ ...prev, blog_draft: e.target.value }))
-                      }
-                      className="w-full font-mono text-sm bg-gray-50 border border-gray-300 rounded-xl p-4 outline-none focus:bg-white focus:ring-2 focus:ring-red-600"
-                    />
-                  </div>
-                )}
-
-                {/* Agent Execution Logs */}
-                {activeTab === "logs" && (
-                  <div className="bg-gray-950 text-emerald-400 font-mono text-xs rounded-xl p-5 overflow-x-auto shadow-inner space-y-2">
-                    <div className="text-gray-500 pb-2 border-b border-gray-800">
-                      // LangGraph Execution Trace & Node Logs
-                    </div>
-                    {blogState.logs && blogState.logs.length > 0 ? (
-                      blogState.logs.map((log, index) => (
-                        <div key={index} className="flex gap-2 leading-relaxed">
-                          <span className="text-gray-600 select-none">[{index + 1}]</span>
-                          <span>{log}</span>
-                        </div>
-                      ))
-                    ) : (
-                      <div className="text-gray-500">No logs captured.</div>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
+            {/* Stop Button */}
+            <button
+              type="button"
+              onClick={() => handleResumeAction("stop")}
+              className="w-full sm:w-auto justify-center bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs sm:text-sm font-bold py-2.5 px-4 rounded-xl flex items-center gap-2 cursor-pointer transition"
+            >
+              <StopCircle size={16} />
+              <span>Stop</span>
+            </button>
           </div>
-        )}
-      </main>
 
-      {/* Profile and Logout Modals from Redux */}
-      {signInButton && <Profile />}
-      {logOutButton && <LogOut />}
-    </div>
+          {/* Utility actions */}
+          <div className="flex flex-wrap items-center gap-2 pt-3 lg:pt-0 border-t lg:border-t-0 border-gray-100">
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="flex-1 sm:flex-none justify-center bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold py-2 px-3 rounded-lg flex items-center gap-1.5 transition cursor-pointer"
+              title="Copy Markdown"
+            >
+              {copied ? (
+                <Check size={14} className="text-green-600" />
+              ) : (
+                <Copy size={14} />
+              )}
+              <span>{copied ? "Copied" : "Copy"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleDownload}
+              className="flex-1 sm:flex-none justify-center bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold py-2 px-3 rounded-lg flex items-center gap-1.5 transition cursor-pointer"
+              title="Download .md"
+            >
+              <Download size={14} />
+              <span>Download</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSaveToHistory}
+              disabled={savedToHistory}
+              className="flex-1 sm:flex-none justify-center bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold py-2 px-3 rounded-lg flex items-center gap-1.5 transition cursor-pointer"
+              title="Save to User Search History"
+            >
+              <BookmarkCheck
+                size={14}
+                className={savedToHistory ? "text-green-600" : ""}
+              />
+              <span>{savedToHistory ? "Saved" : "Save History"}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Revision Instruction Form */}
+        {showRevisionBox && (
+          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 sm:p-6 shadow-sm">
+            <h3 className="text-sm sm:text-base font-bold text-red-950 mb-2 flex items-center gap-2">
+              <Sparkles size={18} className="text-red-600 shrink-0" />
+              <span>Human-in-the-Loop Revision Instructions</span>
+            </h3>
+            <p className="text-xs text-red-800 mb-3 leading-relaxed">
+              Guide the reviser agent with explicit changes (e.g. "Add concrete
+              code snippets", "Explain the trade-offs in bullet points", "Make
+              the introduction punchier").
+            </p>
+            <textarea
+              rows={3}
+              value={revisionInstructions}
+              onChange={(e) => setRevisionInstructions(e.target.value)}
+              placeholder="Enter revision instructions for the agent..."
+              className="w-full bg-white border border-red-300 rounded-xl p-3 text-xs sm:text-sm outline-none focus:ring
   );
 };
 

@@ -53,7 +53,7 @@ export async function verificationController(req, resp) {
       const { email, name } = ticket.getPayload();
       const result2 = await registeredUsersModel.findOne({ email });
       if (result2) {
-        return resp.status(400).send({
+        return resp.status(409).send({
           message: "Your Account Alreasy Exists.Please Login",
           success: false,
         });
